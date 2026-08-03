@@ -1,4 +1,4 @@
-package com.example.mini_ivi.theme
+package com.example.mini_ivi.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

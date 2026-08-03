@@ -10,15 +10,15 @@
         android:windowSoftInputMode="adjustResize"
         android:theme="@style/Theme.MiniIVI">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".MediaActivity" />
-        <activity android:name=".BluetoothActivity" />
+        <activity android:name=".ui.MediaActivity" />
+        <activity android:name=".ui.BluetoothActivity" />
     </application>
 
 </manifest>

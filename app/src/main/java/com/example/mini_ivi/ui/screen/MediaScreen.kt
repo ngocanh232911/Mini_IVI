@@ -1,10 +1,5 @@
-package com.example.mini_ivi
+package com.example.mini_ivi.ui.screen
 
-import android.os.Bundle
-import android.util.Log
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -26,75 +21,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.ViewModel
-import com.example.mini_ivi.theme.MiniIVITheme
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-
-// --- MVVM ---
-data class MediaModel(val songName: String, val artist: String, val isPlaying: Boolean)
-
-class MediaRepository {
-    fun getCurrentMedia() = MediaModel("Neon City Lights", "Synthwave Master", false)
-}
-
-class MediaViewModel : ViewModel() {
-    private val repository = MediaRepository()
-    private val _mediaState = MutableStateFlow(repository.getCurrentMedia())
-    val mediaState: StateFlow<MediaModel> = _mediaState
-
-    fun togglePlayPause() {
-        val current = _mediaState.value
-        _mediaState.value = current.copy(isPlaying = !current.isPlaying)
-    }
-}
-
-// --- Activity ---
-class MediaActivity : ComponentActivity() {
-    private val TAG = "MediaActivity_Lifecycle"
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        Log.d(TAG, "onCreate called")
-        enableEdgeToEdge()
-        setContent {
-            MiniIVITheme(darkTheme = true) {
-                Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF121212)) {
-                    PremiumMediaScreen()
-                }
-            }
-        }
-    }
-
-    override fun onStart() {
-        super.onStart()
-        Log.d(TAG, "onStart called")
-    }
-
-    override fun onResume() {
-        super.onResume()
-        Log.d(TAG, "onResume called")
-    }
-
-    override fun onPause() {
-        super.onPause()
-        Log.d(TAG, "onPause called")
-    }
-
-    override fun onStop() {
-        super.onStop()
-        Log.d(TAG, "onStop called")
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        Log.d(TAG, "onDestroy called")
-    }
-}
+import com.example.mini_ivi.viewmodel.MediaViewModel
 
 @Composable
-fun PremiumMediaScreen(viewModel: MediaViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
-    val state by viewModel.mediaState.collectAsState()
+fun MediaScreen(viewModel: MediaViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
+    val state by viewModel.uiState.collectAsState()
 
     Column(
         modifier = Modifier
