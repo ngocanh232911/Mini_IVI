@@ -5,40 +5,41 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
 import com.example.mini_ivi.ui.screen.DashboardScreen
-import com.example.mini_ivi.ui.theme.MiniIVITheme
 
 class MainActivity : ComponentActivity() {
-    private val TAG = "MainActivity_Lifecycle"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.d(TAG, "onCreate called")
-        enableEdgeToEdge()
+
+        Log.d("MiniIVI_Main", "MainActivity onCreate")
+
         setContent {
-            MiniIVITheme(darkTheme = true) {
-                Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF121212)) {
-                    DashboardScreen(
-                        onNavigateToMedia = {
-                            startActivity(Intent(this, MediaActivity::class.java))
-                        },
-                        onNavigateToBluetooth = {
-                            startActivity(Intent(this, BluetoothActivity::class.java))
-                        }
-                    )
-                }
+            MaterialTheme {
+                DashboardScreen(
+                    onMediaClick = {
+                        Log.d("MiniIVI_Main", "Media card clicked")
+
+                        val intent = Intent(
+                            this@MainActivity,
+                            MediaActivity::class.java
+                        )
+
+                        startActivity(intent)
+                    },
+                    onBluetoothClick = {
+                        Log.d("MiniIVI_Main", "Bluetooth card clicked")
+
+                        val intent = Intent(
+                            this@MainActivity,
+                            BluetoothActivity::class.java
+                        )
+
+                        startActivity(intent)
+                    }
+                )
             }
         }
     }
-
-    override fun onStart() { super.onStart(); Log.d(TAG, "onStart called") }
-    override fun onResume() { super.onResume(); Log.d(TAG, "onResume called") }
-    override fun onPause() { super.onPause(); Log.d(TAG, "onPause called") }
-    override fun onStop() { super.onStop(); Log.d(TAG, "onStop called") }
-    override fun onDestroy() { super.onDestroy(); Log.d(TAG, "onDestroy called") }
 }

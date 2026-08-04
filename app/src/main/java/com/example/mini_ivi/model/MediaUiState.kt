@@ -1,7 +1,8 @@
 package com.example.mini_ivi.model
 
 data class MediaUiState(
-    val songName: String = "Neon City Lights",
-    val artist: String = "Synthwave Master",
-    val isPlaying: Boolean = false
+    val songTitle: String = "No song",
+    val artistName: String = "Unknown artist",
+    val isPlaying: Boolean = false,
+    val currentSongIndex: Int = 0
 )

@@ -1,117 +1,122 @@
 package com.example.mini_ivi.ui.screen
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.*
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
-    onNavigateToMedia: () -> Unit,
-    onNavigateToBluetooth: () -> Unit
+    onMediaClick: () -> Unit,
+    onBluetoothClick: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFF1E1E2C), Color(0xFF121212))))
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(48.dp))
-        Text(
-            text = "MINI IVI SYSTEM",
-            color = Color.White,
-            fontWeight = FontWeight.Bold,
-            fontSize = 32.sp,
-            letterSpacing = 2.sp
-        )
-        Text(
-            text = "Select a module to continue",
-            color = Color.Gray,
-            fontSize = 16.sp,
-            modifier = Modifier.padding(top = 8.dp, bottom = 48.dp)
-        )
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(text = "Mini IVI System")
+                }
+            )
+        }
+    ) { innerPadding ->
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center
         ) {
-            DashboardTile(
-                modifier = Modifier.weight(1f),
-                title = "Media",
-                subtitle = "Now Playing",
-                icon = Icons.Default.PlayArrow,
-                gradientColors = listOf(Color(0xFFFF512F), Color(0xFFDD2476)),
-                onClick = onNavigateToMedia
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                DashboardCard(
+                    title = "Media",
+                    description = "Play and control music",
+                    modifier = Modifier.weight(1f),
+                    onClick = onMediaClick,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Default.MusicNote,
+                            contentDescription = "Media"
+                        )
+                    }
+                )
 
-            DashboardTile(
-                modifier = Modifier.weight(1f),
-                title = "Bluetooth",
-                subtitle = "Not Connected",
-                icon = Icons.Default.Bluetooth,
-                gradientColors = listOf(Color(0xFF4776E6), Color(0xFF8E54E9)),
-                onClick = onNavigateToBluetooth
-            )
+                DashboardCard(
+                    title = "Bluetooth",
+                    description = "Manage Bluetooth devices",
+                    modifier = Modifier.weight(1f),
+                    onClick = onBluetoothClick,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Default.Bluetooth,
+                            contentDescription = "Bluetooth"
+                        )
+                    }
+                )
+            }
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardTile(
-    modifier: Modifier = Modifier,
+private fun DashboardCard(
     title: String,
-    subtitle: String,
-    icon: ImageVector,
-    gradientColors: List<Color>,
-    onClick: () -> Unit
+    description: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    icon: @Composable () -> Unit
 ) {
-    Box(
-        modifier = modifier
-            .aspectRatio(1f) // Tile hình vuông
-            .clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(gradientColors))
-            .clickable { onClick() }
-            .padding(20.dp)
+    Card(
+        onClick = onClick,
+        modifier = modifier.height(190.dp),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 6.dp
+        )
     ) {
         Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(PaddingValues(20.dp)),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = Color.White,
-                modifier = Modifier.size(48.dp)
+            icon()
+
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(top = 12.dp)
             )
-            
-            Column {
-                Text(
-                    text = title,
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp
-                )
-                Text(
-                    text = subtitle,
-                    color = Color.White.copy(alpha = 0.7f),
-                    fontSize = 14.sp
-                )
-            }
+
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 8.dp)
+            )
         }
     }
 }

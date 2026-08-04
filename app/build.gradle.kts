@@ -48,6 +48,9 @@ dependencies {
   implementation(composeBom)
   androidTestImplementation(composeBom)
 
+ implementation("androidx.media3:media3-exoplayer:1.3.1")
+  
+
   // Core Android dependencies
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.lifecycle.runtime.ktx)

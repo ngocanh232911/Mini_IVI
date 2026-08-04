@@ -1,115 +1,89 @@
 package com.example.mini_ivi.ui.screen
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mini_ivi.viewmodel.MediaViewModel
 
 @Composable
-fun MediaScreen(viewModel: MediaViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
-    val state by viewModel.uiState.collectAsState()
+fun MediaScreen(
+    viewModel: MediaViewModel = viewModel()
+) {
+    val uiState = viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFF2B1B1B), Color(0xFF121212))))
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Hình ảnh Album giả lập
-        Box(
-            modifier = Modifier
-                .size(240.dp)
-                .clip(RoundedCornerShape(32.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFFFF512F), Color(0xFFDD2476))))
-                .padding(32.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.PlayArrow,
-                contentDescription = null,
-                tint = Color.White.copy(alpha = 0.3f),
-                modifier = Modifier.size(120.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(48.dp))
-
-        // Thông tin bài hát
         Text(
-            text = state.songName,
-            color = Color.White,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold
+            text = uiState.value.songTitle
         )
+
         Text(
-            text = state.artist,
-            color = Color.Gray,
-            fontSize = 18.sp,
+            text = uiState.value.artistName,
             modifier = Modifier.padding(top = 8.dp)
         )
 
-        Spacer(modifier = Modifier.height(48.dp))
-
-        // Thanh tiến trình giả lập
-        LinearProgressIndicator(
-            progress = { 0.3f },
-            modifier = Modifier
-                .fillMaxWidth(0.8f)
-                .height(6.dp)
-                .clip(RoundedCornerShape(3.dp)),
-            color = Color(0xFFFF512F),
-            trackColor = Color.DarkGray
+        Text(
+            text = if (uiState.value.isPlaying) {
+                "Now Playing"
+            } else {
+                "Paused"
+            },
+            modifier = Modifier.padding(top = 16.dp)
         )
 
-        Spacer(modifier = Modifier.height(48.dp))
-
-        // Các nút điều khiển
         Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(32.dp)
+            modifier = Modifier.padding(top = 24.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { /* TODO */ }) {
-                Icon(Icons.Default.SkipPrevious, contentDescription = "Previous", tint = Color.White, modifier = Modifier.size(40.dp))
+            Button(
+                onClick = {
+                    viewModel.previousSong()
+                }
+            ) {
+                Text(text = "Previous")
             }
 
-            // Nút Play/Pause chính giữa
+            Spacer(modifier = Modifier.width(12.dp))
+
             Button(
-                onClick = { viewModel.togglePlayPause() },
-                shape = CircleShape,
-                modifier = Modifier.size(80.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF512F)),
-                contentPadding = PaddingValues(0.dp)
+                onClick = {
+                    viewModel.togglePlayPause()
+                }
             ) {
-                Icon(
-                    imageVector = if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = if (state.isPlaying) "Pause" else "Play",
-                    tint = Color.White,
-                    modifier = Modifier.size(40.dp)
+                Text(
+                    text = if (uiState.value.isPlaying) {
+                        "Pause"
+                    } else {
+                        "Play"
+                    }
                 )
             }
 
-            IconButton(onClick = { /* TODO */ }) {
-                Icon(Icons.Default.SkipNext, contentDescription = "Next", tint = Color.White, modifier = Modifier.size(40.dp))
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Button(
+                onClick = {
+                    viewModel.nextSong()
+                }
+            ) {
+                Text(text = "Next")
             }
         }
     }
